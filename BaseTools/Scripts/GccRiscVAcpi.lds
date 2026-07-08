@@ -27,6 +27,9 @@ SECTIONS {
     *(.rodata .rodata.*)
     *(.srodata .srodata.*)
     *(.sdata .sdata.*)
+    *(.got.plt)
+    *(.got)
+    *(.got.*)
     *(.bss .bss.*)
     *(.sbss .sbss.*)
   } :data
