@@ -230,23 +230,25 @@ KeyboardEfiReset (
   //
   // Report the status If a stuck key was detected
   //
-  if (KeyReadStatusRegister (ConsoleIn) & 0x01) {
-    REPORT_STATUS_CODE_WITH_DEVICE_PATH (
-      EFI_ERROR_CODE | EFI_ERROR_MINOR,
-      EFI_PERIPHERAL_KEYBOARD | EFI_P_KEYBOARD_EC_STUCK_KEY,
-      ConsoleIn->DevicePath
-      );
-  }
+  if (!PcdGetBool (PcdFastPS2Detection)) {
+    if (KeyReadStatusRegister (ConsoleIn) & 0x01) {
+      REPORT_STATUS_CODE_WITH_DEVICE_PATH (
+        EFI_ERROR_CODE | EFI_ERROR_MINOR,
+        EFI_PERIPHERAL_KEYBOARD | EFI_P_KEYBOARD_EC_STUCK_KEY,
+        ConsoleIn->DevicePath
+        );
+    }
 
-  //
-  // Report the status If keyboard is locked
-  //
-  if ((KeyReadStatusRegister (ConsoleIn) & 0x10) == 0) {
-    REPORT_STATUS_CODE_WITH_DEVICE_PATH (
-      EFI_ERROR_CODE | EFI_ERROR_MINOR,
-      EFI_PERIPHERAL_KEYBOARD | EFI_P_KEYBOARD_EC_LOCKED,
-      ConsoleIn->DevicePath
-      );
+    //
+    // Report the status If keyboard is locked
+    //
+    if ((KeyReadStatusRegister (ConsoleIn) & 0x10) == 0) {
+      REPORT_STATUS_CODE_WITH_DEVICE_PATH (
+        EFI_ERROR_CODE | EFI_ERROR_MINOR,
+        EFI_PERIPHERAL_KEYBOARD | EFI_P_KEYBOARD_EC_LOCKED,
+        ConsoleIn->DevicePath
+        );
+    }
   }
 
   return EFI_SUCCESS;
